@@ -1,0 +1,5 @@
+<section class="welcome"><div><p class="eyebrow">WORKSPACE / PROJECTS</p><h1>Projects</h1><p class="muted">Group issues and sprints by product or team.</p></div><button class="primary" onclick="newProject()">＋ New Project</button></section>
+<section id="projectGrid" class="grid three">Loading…</section>
+<div class="modal-backdrop" id="projectModal"><form class="modal" id="projectForm"><div class="panel-head"><div><h2 id="projectTitle">New project</h2></div><button type="button" class="close" onclick="closeModal('projectModal')">×</button></div>
+  <label>Name<input name="name" required maxlength="140"></label><label>Description<textarea name="description" rows="3"></textarea></label>
+  <div class="modal-actions"><button type="button" class="light" onclick="closeModal('projectModal')">Cancel</button><button class="primary">Save</button></div></form></div>

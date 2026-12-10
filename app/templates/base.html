@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{TITLE}} | BugFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="bug">✹</div><div><b>BugFlow</b><small>Issue Tracking Platform</small></div></div>
+    <nav>{{NAV}}</nav>
+    <div class="sidebar-bottom"><div class="rocket">🚀</div><b>Build Better<br>Software Together</b><small>BugFlow workspace</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="search">⌕ <input id="search" placeholder="Search issues… (press Enter)"></div>
+      <div class="user"><button class="primary" onclick="location.href='/issues?new=1'">＋ Create Issue</button><span class="avatar" id="avatar">BF</span><b id="userLabel">Guest</b><a id="authLink" class="authlink" href="/login">Sign in</a></div>
+    </header>
+    <div id="page" data-page="{{SLUG}}">{{CONTENT}}</div>
+    <footer>BugFlow · Issue Tracking Platform <span>FastAPI · SQLAlchemy · Chart.js</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/{{SLUG}}.js"></script>
+</body></html>

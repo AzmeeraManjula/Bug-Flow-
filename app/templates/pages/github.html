@@ -1,0 +1,11 @@
+<section class="welcome"><div><p class="eyebrow">INTEGRATIONS / GITHUB</p><h1>GitHub</h1><p class="muted">Repository activity and commit-to-issue traceability.</p></div></section>
+<section class="panel" id="ghStatus">Checking connection…</section>
+<section class="grid two">
+ <article class="panel"><div class="panel-head"><div><h2>Recent Commits</h2><p>Latest repository commits</p></div><span class="tag">OPTIONAL CONNECTOR</span></div><div id="commitList" class="activity-list">Loading…</div></article>
+ <article class="panel"><div class="panel-head"><div><h2>Pull Requests</h2><p>Recently updated</p></div></div><div id="prList" class="activity-list">Loading…</div></article>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Issues linked to commits</h2><p>Traceability between BugFlow issues and code changes</p></div><button class="primary" onclick="openLink('')">＋ Link a commit</button></div>
+ <div class="table-wrap"><table><thead><tr><th>ISSUE</th><th>STATUS</th><th>COMMIT</th><th></th></tr></thead><tbody id="linkRows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section>
+<div class="modal-backdrop" id="linkModal"><form class="modal" id="linkForm"><div class="panel-head"><div><h2>Link commit to issue</h2></div><button type="button" class="close" onclick="closeModal('linkModal')">×</button></div>
+ <label>Issue<select name="issue_id" id="linkIssue" required></select></label><label>Commit SHA (7–40 characters)<input name="commit_sha" id="linkSha" required minlength="7" maxlength="40" pattern="[0-9a-fA-F]{7,40}"></label>
+ <div class="modal-actions"><button type="button" class="light" onclick="closeModal('linkModal')">Cancel</button><button class="primary">Link commit</button></div></form></div>

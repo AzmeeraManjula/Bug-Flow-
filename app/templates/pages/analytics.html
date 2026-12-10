@@ -1,0 +1,15 @@
+<section class="welcome"><div><p class="eyebrow">INSIGHTS / ANALYTICS</p><h1>Analytics</h1><p class="muted">Quality, flow and delivery metrics calculated live from your data.</p></div></section>
+<section class="kpis five">
+ <article class="kpi blue"><div class="kpi-icon">▤</div><div><span>Total Issues</span><strong id="aTotal">—</strong><small>All recorded</small></div></article>
+ <article class="kpi purple"><div class="kpi-icon">◎</div><div><span>Resolution Rate</span><strong id="aRate">—</strong><small>Resolved / total</small></div></article>
+ <article class="kpi teal"><div class="kpi-icon">⏱</div><div><span>Avg Resolution</span><strong id="aAvg">—</strong><small>Days</small></div></article>
+ <article class="kpi red"><div class="kpi-icon">!</div><div><span>Critical Open</span><strong id="aCrit">—</strong><small>Need attention</small></div></article>
+ <article class="kpi orange"><div class="kpi-icon">☰</div><div><span>In Backlog</span><strong id="aBack">—</strong><small>Unplanned open issues</small></div></article>
+</section>
+<section class="grid two"><article class="panel"><div class="panel-head"><div><h2>Created vs Resolved</h2><p>Monthly flow</p></div></div><div class="chart-box"><canvas id="flowChart"></canvas></div></article>
+ <article class="panel"><div class="panel-head"><div><h2>Sprint Velocity</h2><p>Points committed vs completed</p></div></div><div class="chart-box"><canvas id="velChart"></canvas></div></article></section>
+<section class="grid three"><article class="panel"><div class="panel-head"><div><h2>By Severity</h2></div></div><div class="chart-box sm"><canvas id="sevChart"></canvas></div></article>
+ <article class="panel"><div class="panel-head"><div><h2>By Type</h2></div></div><div class="chart-box sm"><canvas id="typeChart"></canvas></div></article>
+ <article class="panel"><div class="panel-head"><div><h2>By Priority</h2></div></div><div class="chart-box sm"><canvas id="priChart"></canvas></div></article></section>
+<section class="grid two"><article class="panel"><div class="panel-head"><div><h2>By Module</h2><p>Where defects are reported</p></div></div><div class="chart-box"><canvas id="modChart"></canvas></div></article>
+ <article class="panel"><div class="panel-head"><div><h2>Assignee Workload</h2><p>Open vs resolved</p></div></div><div class="chart-box"><canvas id="asgChart"></canvas></div></article></section>

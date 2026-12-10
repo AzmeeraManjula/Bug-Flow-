@@ -1,0 +1,12 @@
+<section class="welcome"><div><p class="eyebrow">PLANNING / SPRINTS</p><h1>Sprint Planning</h1><p class="muted">Plan sprints, run the board and track burndown.</p></div><button class="primary" onclick="newSprint()">＋ New Sprint</button></section>
+<section id="sprintList" class="grid three">Loading…</section>
+<section class="panel" id="boardPanel" hidden>
+  <div class="panel-head"><div><h2 id="boardTitle"></h2><p id="boardMeta"></p></div><div class="actions" id="boardActions"></div></div>
+  <div class="board" id="board"></div>
+</section>
+<section class="panel" id="burnPanel" hidden><div class="panel-head"><div><h2>Burndown</h2><p>Remaining points vs ideal (unestimated issues count as 1 point)</p></div></div><div class="chart-box"><canvas id="burnChart"></canvas></div></section>
+<div class="modal-backdrop" id="sprintModal"><form class="modal" id="sprintForm"><div class="panel-head"><div><h2 id="sprintFormTitle">New sprint</h2></div><button type="button" class="close" onclick="closeModal('sprintModal')">×</button></div>
+  <label>Name<input name="name" required maxlength="120" placeholder="Sprint 4"></label><label>Goal<textarea name="goal" rows="2"></textarea></label>
+  <div class="form-grid"><label>Start date<input type="date" name="start_date"></label><label>End date<input type="date" name="end_date"></label></div>
+  <label>Project<select name="project_id"><option value="">None</option></select></label>
+  <div class="modal-actions"><button type="button" class="light" onclick="closeModal('sprintModal')">Cancel</button><button class="primary">Save sprint</button></div></form></div>

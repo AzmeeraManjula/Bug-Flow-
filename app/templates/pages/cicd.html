@@ -1,0 +1,24 @@
+<section class="welcome"><div><p class="eyebrow">INTEGRATIONS / CI-CD</p><h1>CI/CD</h1><p class="muted">Pipeline runs from GitHub Actions, webhooks or manual entries.</p></div>
+ <div class="actions"><button class="light" onclick="syncRuns()">⟳ Sync GitHub Actions</button><button class="primary" onclick="newRun()">＋ Record run</button></div></section>
+<section class="kpis five"><article class="kpi blue"><div class="kpi-icon">⟳</div><div><span>Total Runs</span><strong id="cTotal">—</strong><small>Recorded</small></div></article>
+ <article class="kpi green"><div class="kpi-icon">✓</div><div><span>Success Rate</span><strong id="cRate">—</strong><small>Finished runs</small></div></article>
+ <article class="kpi red"><div class="kpi-icon">✕</div><div><span>Failed</span><strong id="cFail">—</strong><small>Runs</small></div></article>
+ <article class="kpi teal"><div class="kpi-icon">⏱</div><div><span>Avg Duration</span><strong id="cDur">—</strong><small>Per run</small></div></article>
+ <article class="kpi purple"><div class="kpi-icon">●</div><div><span>Last Run</span><strong id="cLast">—</strong><small id="cLastSub">&nbsp;</small></div></article></section>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>PIPELINE</th><th>BRANCH</th><th>COMMIT</th><th>STATUS</th><th>DURATION</th><th>SOURCE</th><th>STARTED</th><th></th></tr></thead><tbody id="runRows"><tr><td colspan="8">Loading…</td></tr></tbody></table></div></section>
+<section class="grid two">
+ <article class="panel"><div class="panel-head"><div><h2>Workflow</h2><p id="wfPath"></p></div></div><pre class="code" id="wfBody">Loading…</pre></article>
+ <article class="panel"><div class="panel-head"><div><h2>Report runs from any CI</h2><p>Webhook endpoint</p></div></div>
+  <p class="small">Set <span class="mono">CICD_WEBHOOK_TOKEN</span> in <span class="mono">.env</span>, then add a step like this to your workflow (store the token as a repository secret; the URL must be reachable from the runner):</p>
+  <pre class="code">curl -X POST $BUGFLOW_URL/api/cicd/webhook \
+  -H "X-BugFlow-Token: ${{ secrets.BUGFLOW_TOKEN }}" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"BugFlow CI","branch":"${{ github.ref_name }}",
+       "commit_sha":"${{ github.sha }}","status":"success"}'</pre>
+  <p class="small" id="hookState"></p></article></section>
+<div class="modal-backdrop" id="runModal"><form class="modal" id="runForm"><div class="panel-head"><div><h2>Record a pipeline run</h2></div><button type="button" class="close" onclick="closeModal('runModal')">×</button></div>
+ <label>Name<input name="name" value="BugFlow CI" required></label>
+ <div class="form-grid"><label>Branch<input name="branch" value="main"></label><label>Status<select name="status"><option>success</option><option>failure</option><option>running</option><option>queued</option><option>cancelled</option></select></label>
+ <label>Commit SHA<input name="commit_sha" maxlength="40"></label><label>Duration (seconds)<input name="duration_seconds" type="number" min="0"></label></div>
+ <label>Run URL<input name="url" type="url" placeholder="https://github.com/…/actions/runs/…"></label>
+ <div class="modal-actions"><button type="button" class="light" onclick="closeModal('runModal')">Cancel</button><button class="primary">Save run</button></div></form></div>

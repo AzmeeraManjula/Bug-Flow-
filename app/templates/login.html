@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | BugFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body class="auth-body">
+<div class="auth-card">
+  <div class="brand dark"><div class="bug">✹</div><div><b>BugFlow</b><small>Issue Tracking Platform</small></div></div>
+  <div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+  <form id="loginForm" class="stack"><label>Username<input name="username" required autocomplete="username" value="Azmeera Manjula"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="primary wide">Sign in</button></form>
+  <form id="registerForm" class="stack" hidden><label>Username<input name="username" required minlength="3"></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password (min 8 characters)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Role<select name="role"><option>TESTER</option><option>DEVELOPER</option><option>MANAGER</option></select></label>
+    <p class="small">The first account created becomes the administrator.</p><button class="primary wide">Create account</button></form>
+  <p class="small center">Default admin: <b>Azmeera Manjula</b> / <b>BugFlow@123</b></p>
+  <p id="msg" class="msg" role="alert"></p>
+  <p class="small center"><a href="/dashboard">Continue without signing in (read-only)</a></p>
+</div>
+<script>
+const msg=document.getElementById("msg");
+const next=new URLSearchParams(location.search).get("next");
+const dest=next&&next.startsWith("/")&&!next.startsWith("//")?next:"/dashboard";
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+  loginForm.hidden=t.dataset.tab!=="login";registerForm.hidden=t.dataset.tab!=="register";msg.textContent=""});
+async function post(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==="string"?j.detail:(j.detail||[]).map(d=>d.msg).join("; ")||"Request failed");return j}
+async function signIn(username,password){const j=await post("/api/auth/login",{username,password});
+  localStorage.setItem("bugflow_token",j.access_token);localStorage.setItem("bugflow_user",j.username);localStorage.setItem("bugflow_role",j.role);location.href=dest}
+loginForm.onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));try{await signIn(f.username,f.password)}catch(err){msg.textContent=err.message}};
+registerForm.onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));try{await post("/api/auth/register",f);await signIn(f.username,f.password)}catch(err){msg.textContent=err.message}};
+</script></body></html>

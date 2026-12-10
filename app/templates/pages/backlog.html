@@ -1,0 +1,7 @@
+<section class="welcome"><div><p class="eyebrow">PLANNING / BACKLOG</p><h1>Backlog</h1><p class="muted">Open issues not yet planned into a sprint. Estimate, prioritise, then add them to a sprint.</p></div></section>
+<section class="panel">
+  <div class="filters"><select id="bProject"><option value="">All projects</option></select>
+    <span class="spacer"></span><select id="sprintPick"><option value="">Choose sprint…</option></select><button class="primary" onclick="assignSelected()">Add selected to sprint</button></div>
+  <div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="checkAll" onchange="toggleAll(this.checked)"></th><th>ISSUE</th><th>PRIORITY</th><th>SEVERITY</th><th>MODULE</th><th>POINTS</th><th>ASSIGNEE</th></tr></thead><tbody id="backlogRows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+  <p class="small" id="backlogTotal"></p>
+</section>

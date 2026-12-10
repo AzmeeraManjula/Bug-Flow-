@@ -1,0 +1,19 @@
+<section class="welcome"><div><p class="eyebrow">OVERVIEW / DASHBOARD</p><h1>Welcome to BugFlow 👋</h1><p class="muted">Here's your project quality overview.</p></div><div class="date-pill" id="today"></div></section>
+<section class="kpis five">
+  <article class="kpi blue"><div class="kpi-icon">▤</div><div><span>Total Issues</span><strong id="total">—</strong><small>All recorded issues</small></div></article>
+  <article class="kpi green"><div class="kpi-icon">✓</div><div><span>Resolved Issues</span><strong id="resolved">—</strong><small>Resolved or closed</small></div></article>
+  <article class="kpi orange"><div class="kpi-icon">◷</div><div><span>Open Issues</span><strong id="open">—</strong><small>Require attention</small></div></article>
+  <article class="kpi purple"><div class="kpi-icon">◎</div><div><span>Resolution Rate</span><strong id="rate">—</strong><small>Resolved / total</small></div></article>
+  <article class="kpi teal"><div class="kpi-icon">⏱</div><div><span>Avg Resolution</span><strong id="avgdays">—</strong><small>Days to resolve</small></div></article>
+</section>
+<section class="panel" id="demoBox" hidden><div class="panel-head"><div><h2>Your workspace is empty</h2><p>Create issues, or load sample data (projects, sprints, issues, CI runs) to explore every module.</p></div><button class="primary" onclick="seedDemo()">Load demo data</button></div></section>
+<section class="grid two">
+  <article class="panel"><div class="panel-head"><div><h2>Issue Trends</h2><p>Issues created by month</p></div><span class="tag">LIVE DATA</span></div><div class="chart-box"><canvas id="trendChart"></canvas></div></article>
+  <article class="panel"><div class="panel-head"><div><h2>Issue Distribution</h2><p>Breakdown by severity</p></div></div><div class="chart-box"><canvas id="severityChart"></canvas></div></article>
+</section>
+<section class="grid two">
+  <article class="panel"><div class="panel-head"><div><h2>Active Sprint</h2><p>Current sprint progress</p></div><a class="light linkbtn" href="/sprints">Open board</a></div><div id="sprintBox">Loading…</div></article>
+  <article class="panel"><div class="panel-head"><div><h2>Latest CI/CD Run</h2><p>Pipeline health</p></div><a class="light linkbtn" href="/cicd">All runs</a></div><div id="ciBox">Loading…</div></article>
+</section>
+<section class="panel"><div class="panel-head"><div><h2>Recent Issues</h2><p>Latest reported defects</p></div><a class="light linkbtn" href="/issues">View all</a></div>
+  <div class="table-wrap"><table><thead><tr><th>ISSUE</th><th>SEVERITY</th><th>MODULE</th><th>STATUS</th><th>ASSIGNEE</th></tr></thead><tbody id="recentRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></section>

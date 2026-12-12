@@ -84,14 +84,20 @@ def test_auto_seed_creates_admin_and_data():
     db = SessionLocal()
     try:
         db.query(PipelineRun).delete(); db.query(Issue).delete(); db.query(Sprint).delete(); db.commit()
-        ensure_admin(db); assert seed_demo(db) >= 40
+        ensure_admin(db); assert seed_demo(db) >= 140
     finally:
         db.close()
     t = client.post("/api/auth/login", json={"username": "Azmeera Manjula", "password": "BugFlow@123"}).json()
     assert t["role"] == "ADMIN"
     s = client.get("/api/analytics/summary").json()
-    assert s["total_issues"] >= 40 and s["resolved_issues"] > 10 and s["avg_resolution_days"] is not None
+    assert s["total_issues"] >= 140 and s["resolved_issues"] > 10 and s["avg_resolution_days"] is not None
     sprints = client.get("/api/sprints").json()
-    assert [x["status"] for x in sprints].count("Active") == 1 and len(sprints) == 4
-    assert len(client.get("/api/analytics/velocity").json()) == 3 and len(client.get("/api/analytics/flow").json()) >= 4
-    assert client.get("/api/cicd/summary").json()["total_runs"] == 24
+    assert [x["status"] for x in sprints].count("Active") == 1 and len(sprints) == 11
+    assert len(client.get("/api/analytics/velocity").json()) == 9 and len(client.get("/api/analytics/flow").json()) >= 4
+    assert client.get("/api/cicd/summary").json()["total_runs"] == 60
+
+def test_github_demo_mode_shows_commits_and_pulls():
+    c = client.get("/api/github/commits?limit=15").json()
+    assert c["demo"] is True and len(c["commits"]) >= 10 and len(c["commits"][0]["sha"]) == 40
+    p = client.get("/api/github/pulls").json()
+    assert p["demo"] is True and len(p["pulls"]) >= 8 and {x["state"] for x in p["pulls"]} <= {"open", "merged"}

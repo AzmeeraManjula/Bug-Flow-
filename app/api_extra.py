@@ -309,8 +309,21 @@ async def github_status():
     except Exception as exc:
         return {"connected": True, "error": f"GitHub request failed: {exc}", "repository": gh.GITHUB_REPOSITORY}
 
+def demo_commits(db: Session, limit: int):
+    rows = db.query(Issue).filter(Issue.github_commit != "").order_by(Issue.resolved_at.desc(), Issue.id.desc()).limit(limit).all()
+    return [{"sha": i.github_commit, "short_sha": i.github_commit[:7],
+             "message": f"{'fix' if i.issue_type == 'Bug' else 'feat'}: {i.title} (BUG-{i.id:04d})",
+             "author": i.assignee or i.reporter, "url": "", "date": (i.resolved_at or i.created_at).isoformat()} for i in rows]
+
+def demo_pulls(db: Session, limit: int):
+    rows = db.query(Issue).filter(Issue.assignee != "", Issue.status != "Open").order_by(Issue.id.desc()).limit(limit).all()
+    return [{"number": 100 + i.id, "title": f"{i.title} (BUG-{i.id:04d})", "state": "merged" if i.status in DONE else "open",
+             "author": i.assignee, "url": "", "updated_at": (i.resolved_at or i.created_at).isoformat()} for i in rows]
+
 @router.get("/github/pulls")
-async def github_pulls(limit: int = 10):
+async def github_pulls(limit: int = 10, db: Session = Depends(get_db)):
+    if not gh.configured():
+        return {"connected": False, "demo": True, "pulls": demo_pulls(db, min(max(limit, 1), 30))}
     try:
         return await gh.list_pulls(limit)
     except Exception as exc:

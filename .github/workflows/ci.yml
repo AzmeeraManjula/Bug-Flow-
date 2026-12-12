@@ -12,6 +12,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
       - run: python -m pip install --upgrade pip
       - run: pip install -r requirements.txt
-      - run: pytest -q
+      - name: Run automated tests
+        env:
+          SECRET_KEY: ci-test-secret
+        run: pytest -q
+      - name: Report result to BugFlow (optional)
+        if: always() && github.event_name == 'push'
+        env:
+          BUGFLOW_BASE_URL: ${{ secrets.BUGFLOW_BASE_URL }}
+          BUGFLOW_TOKEN: ${{ secrets.BUGFLOW_TOKEN }}
+          RESULT: ${{ job.status == 'success' && 'success' || 'failure' }}
+        run: |
+          if [ -z "$BUGFLOW_BASE_URL" ] || [ -z "$BUGFLOW_TOKEN" ]; then echo "BugFlow callback not configured; skipping."; exit 0; fi
+          curl -fsS -X POST "${BUGFLOW_BASE_URL%/}/api/cicd/webhook" \
+            -H "X-BugFlow-Token: $BUGFLOW_TOKEN" -H "Content-Type: application/json" \
+            -d "{\"name\":\"BugFlow CI\",\"branch\":\"$GITHUB_REF_NAME\",\"commit_sha\":\"$GITHUB_SHA\",\"status\":\"$RESULT\",\"url\":\"https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"

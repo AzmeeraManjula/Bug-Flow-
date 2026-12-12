@@ -11,8 +11,8 @@ from .database import Base, engine, get_db, ensure_columns, SessionLocal
 from .models import User, Project, Issue, Sprint
 from .schemas import RegisterIn, LoginIn, ProjectIn, IssueIn, IssueOut, CommitLinkIn, STATUSES, SEVERITIES, PRIORITIES, TYPES, ROLES
 from .auth import hash_password, verify_password, create_token, current_user
-from .github_service import list_commits
-from .api_extra import router as extra_router, month_key, DONE
+from .github_service import list_commits, configured as github_configured
+from .api_extra import router as extra_router, month_key, DONE, demo_commits
 
 BASE_DIR = Path(__file__).resolve().parent
 Base.metadata.create_all(bind=engine)
@@ -215,7 +215,9 @@ def monthly_report(db: Session = Depends(get_db)):
 
 # ------------------------------------------------------------------ GitHub (Milestone 2 endpoints, kept)
 @app.get("/api/github/commits")
-async def github_commits(limit: int = Query(10, ge=1, le=30)):
+async def github_commits(limit: int = Query(10, ge=1, le=30), db: Session = Depends(get_db)):
+    if not github_configured():  # no repository set: show demo commits derived from linked issues
+        return {"connected": False, "demo": True, "message": "Demo data", "commits": demo_commits(db, limit)}
     try: return await list_commits(limit)
     except Exception as exc: raise HTTPException(502, f"GitHub request failed: {exc}")
 

@@ -1,7 +1,12 @@
 .venv/
+venv/
 __pycache__/
-.pytest_cache/
 *.py[cod]
+.pytest_cache/
 .env
-bugflow.db
-.coverage
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.vscode/
+.idea/

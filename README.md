@@ -1,7 +1,30 @@
-# BugFlow – Issue Tracking Platform (Milestone 3)
+# BugFlow – Issue Tracking Platform
 
 FastAPI + SQLAlchemy backend, multi-page HTML/CSS/JS frontend, Chart.js analytics, JWT auth with roles,
 GitHub integration, CI/CD tracking and GitHub Actions CI.
+
+## Screenshots
+Captured from the running app with the built-in sample data (162 issues, 11 sprints, 60 CI/CD runs).
+
+**Dashboard**
+![Dashboard](docs/screenshots/dashboard.png)
+
+**Analytics**
+![Analytics](docs/screenshots/analytics.png)
+
+**Sprint Planning (sprints and board)**
+![Sprint Planning](docs/screenshots/sprints.png)
+
+<details><summary>More pages: Projects, Issues, Backlog, Team, Reports, GitHub, CI/CD</summary>
+
+![Projects](docs/screenshots/projects.png)
+![Issues](docs/screenshots/issues.png)
+![Backlog](docs/screenshots/backlog.png)
+![Team](docs/screenshots/team.png)
+![Reports](docs/screenshots/reports.png)
+![GitHub](docs/screenshots/github.png)
+![CI/CD](docs/screenshots/cicd.png)
+</details>
 
 ## Modules (left sidebar)
 | # | Module | URL | What it does |
@@ -34,7 +57,7 @@ Open http://127.0.0.1:8000/. Environment variables from `.env` are read by your 
 
 ## First use (data is preloaded)
 On first start, if the workspace has no issues, BugFlow creates the admin account and loads sample data automatically:
-42 issues across 2 projects, 4 sprints (2 completed, 1 active, 1 planned), comments, linked commits, 24 CI/CD runs and a 5-person team.
+160+ issues across 3 projects, 11 sprints (8 completed, 1 active, 2 planned), comments, linked commits, 60 CI/CD runs and a 5-person team.
 
 * **Admin login:** username `Azmeera Manjula`, password `BugFlow@123` (change via `BUGFLOW_ADMIN_PASSWORD` before first start).
 * Teammates (`Ravi Kumar`, `Meera Nair`, `Kiran Rao`, `Asha Reddy`) use the same demo password.
@@ -79,3 +102,12 @@ Tests use a temporary database and never touch `bugflow.db`.
 * Charts and KPIs are computed from the database; nothing is hardcoded. Unestimated issues count as 1 point in sprint maths.
 * Before public deployment: set a strong `SECRET_KEY`, restrict CORS in `app/main.py`, use HTTPS, add migrations (Alembic) and audit logging.
 * Charts load Chart.js from a CDN, so an internet connection is needed for the browser.
+
+## Documentation
+`docs/API_REFERENCE.md`, `docs/GITHUB_INTEGRATION.md`, `docs/DEVELOPMENT_WORKFLOW.md`, `docs/TEST_PLAN.md`,
+`postman/BugFlow_API.postman_collection.json`, `LICENSE` (MIT), `THIRD_PARTY_NOTICES.md`.
+
+## Publish to your GitHub
+1. On github.com create a **new empty repository** (no README, no .gitignore, no license).
+2. Run `.\push_to_github.ps1 -RepoUrl https://github.com/YOUR_USERNAME/BugFlow.git` (PowerShell, from this folder), or run the commands in that script by hand.
+3. When Git asks you to sign in, use the browser prompt or a personal access token as the password.
